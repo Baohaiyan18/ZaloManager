@@ -3,11 +3,14 @@ import { openStore } from './db.js';
 const [command, ...args] = process.argv.slice(2);
 let store;
 try {
-  if (!['sync','threads','history'].includes(command)) throw Error('Lệnh hợp lệ: sync, threads, history');
+  if (!['sync','status','threads','history'].includes(command)) throw Error('Lệnh hợp lệ: sync, status, threads, history');
   if (command === 'history' && (args.length < 3 || args.length > 5)) throw Error('history ACCOUNT TYPE THREAD [LIMIT] [OFFSET]');
   if (command === 'sync' && args.some(arg => arg !== '--recent')) throw Error('sync [--recent]');
-  store = await openStore(process.env, command === 'sync');
-  if (command === 'sync') {
+  if (command !== 'status') store = await openStore(process.env, command === 'sync');
+  if (command === 'status') {
+    const { readStatus } = await import('./status.js');
+    console.log(JSON.stringify(await readStatus()));
+  } else if (command === 'sync') {
     const { sync } = await import('./sync.js');
     await sync(store, args.includes('--recent'));
   } else if (command === 'threads') {

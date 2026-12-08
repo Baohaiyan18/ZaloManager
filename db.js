@@ -72,6 +72,8 @@ export async function openStore(env = process.env, init = false) {
       (ms ? 'NVARCHAR(MAX)' : dialect === 'mysql' ? 'LONGTEXT' : 'TEXT') + ' NOT NULL)';
     try {
       await run((ms ? "IF OBJECT_ID('zalo_events','U') IS NULL CREATE TABLE " : 'CREATE TABLE IF NOT EXISTS ') + table + cols + (dialect === 'mysql' ? ' DEFAULT CHARSET=utf8mb4' : ''));
+      await run((ms ? "IF OBJECT_ID('zalo_sync','U') IS NULL CREATE TABLE " : 'CREATE TABLE IF NOT EXISTS ') +
+        'zalo_sync (account_id VARCHAR(80) PRIMARY KEY, synced_at BIGINT NOT NULL)');
       const index = 'zalo_history ON zalo_events(account_id,thread_type,thread_id,sent_at,event_key)';
       if (dialect === 'mysql') {
         try { await run('CREATE INDEX ' + index); }
@@ -83,6 +85,21 @@ export async function openStore(env = process.env, init = false) {
   }
   return {
     close,
+    resetCheckpoint(account) {
+      return run('DELETE FROM zalo_sync WHERE account_id=?', [account]);
+    },
+    async checkpoint(account) {
+      const rows = await run('SELECT synced_at FROM zalo_sync WHERE account_id=?', [account], true);
+      return rows.length ? Number(rows[0].synced_at) : null;
+    },
+    async markSynced(account, time) {
+      const sql = ms
+        ? 'MERGE zalo_sync WITH (HOLDLOCK) AS t USING (SELECT ? AS account_id, ? AS synced_at) AS s ON t.account_id=s.account_id WHEN MATCHED THEN UPDATE SET synced_at=s.synced_at WHEN NOT MATCHED THEN INSERT (account_id,synced_at) VALUES(s.account_id,s.synced_at);'
+        : 'INSERT INTO zalo_sync (account_id,synced_at) VALUES (?,?) ' + (dialect === 'mysql'
+          ? 'ON DUPLICATE KEY UPDATE synced_at=VALUES(synced_at)'
+          : 'ON CONFLICT(account_id) DO UPDATE SET synced_at=excluded.synced_at');
+      await run(sql, [account, time]);
+    },
     async save(values) {
       const insert = 'INSERT INTO ' + table + ' (' + fields + ') VALUES (?,?,?,?,?,?,?)';
       if (ms) {

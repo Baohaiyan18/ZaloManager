@@ -7,13 +7,15 @@
   "scripts": {
     "setup": "node setup.js",
     "sync": "node --env-file=.env cli.js sync",
+    "status": "node cli.js status",
     "history": "node --env-file=.env cli.js history",
     "threads": "node --env-file=.env cli.js threads",
     "test": "node --test"
   },
   "dependencies": {
+    "fzstd": "^0.1.1",
     "mssql": "^11.0.1",
     "mysql2": "^3.12.0",
-    "zca-js": "^2.0.0"
+    "zca-js": "^2.4.0"
   }
 }
