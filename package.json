@@ -1,0 +1,19 @@
+{
+  "name": "zalomanager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "setup": "node setup.js",
+    "sync": "node --env-file=.env cli.js sync",
+    "history": "node --env-file=.env cli.js history",
+    "threads": "node --env-file=.env cli.js threads",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1",
+    "mysql2": "^3.12.0",
+    "zca-js": "^2.0.0"
+  }
+}
