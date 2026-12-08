@@ -21,7 +21,7 @@ ZaloManager là công cụ dòng lệnh (CLI) để lưu và tra cứu lịch s�
 
 Mở thư mục chứa `package.json` trong Claude Code, Codex hoặc Antigravity rồi nhập **“Cài ZaloManager cho tôi”**. Codex và Antigravity dùng [AGENTS.md](./AGENTS.md). Claude Code dùng [CLAUDE.md](./CLAUDE.md).
 
-**Khi bật hook bảo mật, người dùng tự chạy các lệnh trong README ở terminal riêng trên máy.** Giữ mã QR, phiên đăng nhập, thông tin kết nối và kết quả tra cứu tại máy. Agent chỉ làm việc với mã nguồn được phép.
+Tự chạy các lệnh bên dưới trong terminal riêng trên máy của bạn. Giữ mã QR, phiên đăng nhập, thông tin kết nối và kết quả tra cứu tại máy. Agent chỉ làm việc với mã nguồn được phép.
 
 ### 1. Chuẩn bị Node.js và npm
 
@@ -105,20 +105,12 @@ Sau khi mất mạng hoặc khởi động lại máy, chạy lại `npm run syn
 npm run sync -- --recent
 ```
 
-## Kiểm tra
-
-### Kiểm tra ứng dụng
+## Kiểm tra ứng dụng
 
 Chạy trong terminal cá nhân với Node.js có mô-đun `node:sqlite`. Bộ kiểm thử dùng trình chạy tích hợp `node:test` và dữ liệu giả lập để kiểm tra việc lưu, mở lại, phân trang và chống trùng.
 
 ```sh
 npm test
 ```
-
-### Kiểm tra hook bảo mật trên Windows
-
-1. Mở đúng thư mục dự án. Trong Claude Code, Codex và Antigravity CLI, dùng `/hooks` để kiểm tra hook `PreToolUse`. Trong Antigravity IDE, mở **Customizations → Hooks**.
-2. Với Codex, kiểm tra lệnh hook và tệp `.agents/guard.cjs` trước khi duyệt hook của dự án. Chọn profile `zalo-source` trong phiên mới. Nếu di chuyển dự án hoặc Node.js, cập nhật đường dẫn tuyệt đối trong cấu hình hook tại máy.
-3. Đối chiếu phạm vi cho phép trong `.agents/guard.cjs`. Hook giới hạn công cụ ở các tệp mã nguồn và README đã duyệt. Với Codex, bản vá chỉ được cập nhật tệp hiện có. Hook chặn shell, web, MCP, công cụ chưa nhận diện, truy cập kho lịch sử và thay đổi cấu hình hook qua các thao tác mà client chuyển đến hook.
 
 Giữ `.env`, thư mục `data` và bản sao cơ sở dữ liệu ở nơi riêng tư. Client có thể tự lập chỉ mục hoặc gửi ngữ cảnh tới nhà cung cấp mô hình. Khi cần cách ly bắt buộc, chạy agent trong tài khoản hệ điều hành hoặc máy ảo riêng, chỉ cấp bản sao mã nguồn đã duyệt và kiểm soát mạng từ bên ngoài tiến trình agent.
