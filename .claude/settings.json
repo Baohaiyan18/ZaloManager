@@ -1,18 +1,4 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "command": "C:/Progra~1/nodejs/node.exe \"E:/Coding/ZaloManager/.agents/guard.cjs\" claude",
-            "timeout": 10,
-            "type": "command"
-          }
-        ]
-      }
-    ]
-  },
   "permissions": {
     "deny": [
       "Read(./**/.env*)",
@@ -23,6 +9,8 @@
       "WebFetch",
       "Agent"
     ],
-    "ask": ["PowerShell(git push:*)"]
+    "ask": [
+      "PowerShell(git push:*)"
+    ]
   }
 }

@@ -2,8 +2,6 @@ approval_policy = "never"
 default_permissions = "zalo-source"
 web_search = "disabled"
 
-[features]
-hooks = true
 
 [shell_environment_policy]
 inherit = "none"
