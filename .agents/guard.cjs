@@ -24,6 +24,12 @@ function permitted(agent, event) {
   const name = agent === 'antigravity' ? event.toolCall?.name : event.tool_name;
   const args = agent === 'antigravity' ? event.toolCall?.args : event.tool_input;
   if (!args || typeof args !== 'object') return false;
+  if (agent === 'claude' && name === 'PowerShell') {
+    // An explicit URL keeps the selected GitHub repository visible at approval.
+    const command = args.command;
+    return typeof command === 'string' && !/[\r\n]/.test(command) &&
+      /^git push https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.git HEAD:refs\/heads\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(command);
+  }
   if (agent === 'claude' && ['Read', 'Write', 'Edit'].includes(name)) {
     return sourceFile(args.file_path, cwd);
   }

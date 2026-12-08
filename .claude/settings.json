@@ -19,10 +19,10 @@
       "Read(./.env*)",
       "Read(./data/**)",
       "Bash",
-      "PowerShell",
       "WebSearch",
       "WebFetch",
       "Agent"
-    ]
+    ],
+    "ask": ["PowerShell(git push:*)"]
   }
 }
