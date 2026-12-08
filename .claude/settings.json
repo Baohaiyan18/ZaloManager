@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "command": "C:/Progra~1/nodejs/node.exe \"E:/Coding/ZaloManager/.agents/guard.cjs\" claude",
+            "timeout": 10,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(./**/.env*)",
+      "Read(./.env*)",
+      "Read(./data/**)",
+      "Bash",
+      "PowerShell",
+      "WebSearch",
+      "WebFetch",
+      "Agent"
+    ]
+  }
+}

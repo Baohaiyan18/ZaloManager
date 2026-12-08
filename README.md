@@ -21,6 +21,8 @@ Với server SQL, điền `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` trong .
 
 ## Đọc lịch sử
 
+**Khi bật hook riêng tư cho agent, hãy chạy các lệnh dưới đây trong terminal cá nhân trên máy.** Kết quả chứa dữ liệu thật. Giữ kết quả ở terminal đó.
+
 ```sh
 npm run --silent threads
 npm run --silent history -- ACCOUNT_ID THREAD_TYPE THREAD_ID 100 0
@@ -37,5 +39,15 @@ Lấy ba giá trị đầu từ cùng một dòng trong kết quả threads. Hai
 zca-js là thư viện không chính thức. Nhà phát triển cảnh báo tài khoản có thể bị khóa và chỉ một web listener có thể hoạt động trên một tài khoản tại một thời điểm. Giữ .env, thư mục data và bản sao database ở nơi riêng tư. [Mã nguồn zca-js](https://github.com/RFS-ADRENO/zca-js) · [Giải thích của maintainer về lịch sử](https://github.com/RFS-ADRENO/zca-js/issues/213)
 
 ## Kiểm tra
+
+### Kiểm tra hook bảo mật trên Windows
+
+Mở đúng thư mục `E:\Coding\ZaloManager`. Trong Claude Code, Codex và Antigravity CLI, dùng `/hooks` để kiểm tra hook `PreToolUse`. Trong Antigravity IDE, mở Customizations → Hooks. Với Codex, duyệt hook của dự án sau khi kiểm tra lệnh và tệp `.agents/guard.cjs`; chọn profile `zalo-source` trong phiên mới. Nếu di chuyển dự án hoặc Node.js, cập nhật đường dẫn tuyệt đối trước khi dùng.
+
+Hook chỉ cho phép công cụ thao tác các tệp mã nguồn và README có tên trong `.agents/guard.cjs`. Codex chỉ cho phép bản vá cập nhật tệp hiện có. Shell, web, MCP, công cụ chưa nhận diện, thao tác vào kho lịch sử và cấu hình hook đều bị từ chối khi đi qua hook. Chủ dự án chạy cài đặt, đồng bộ, đọc lịch sử và kiểm thử từ terminal cá nhân.
+
+Để xử lý dữ liệu Zalo thật với yêu cầu cách ly bắt buộc, dùng tài khoản hoặc máy ảo riêng cho agent, chỉ cấp một bản sao mã nguồn đã duyệt, và kiểm soát mạng từ bên ngoài tiến trình agent. Client có thể tự lập chỉ mục hoặc gửi ngữ cảnh tới nhà cung cấp mô hình. Hook của dự án chỉ kiểm tra những thao tác client chuyển qua nó.
+
+### Kiểm tra ứng dụng
 
 Chạy `npm test` trên Node có SQLite tích hợp để kiểm tra lưu, mở lại, phân trang và chống trùng bằng dữ liệu giả lập.

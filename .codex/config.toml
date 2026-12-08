@@ -1,0 +1,24 @@
+approval_policy = "never"
+default_permissions = "zalo-source"
+web_search = "disabled"
+
+[features]
+hooks = true
+
+[shell_environment_policy]
+inherit = "none"
+
+[permissions.zalo-source.filesystem]
+":minimal" = "read"
+"E:/Coding/ZaloManager/README.md" = "write"
+"E:/Coding/ZaloManager/cli.js" = "write"
+"E:/Coding/ZaloManager/db.js" = "write"
+"E:/Coding/ZaloManager/db.test.js" = "write"
+"E:/Coding/ZaloManager/package.json" = "write"
+"E:/Coding/ZaloManager/setup.js" = "write"
+"E:/Coding/ZaloManager/status.js" = "write"
+"E:/Coding/ZaloManager/sync.js" = "write"
+"E:/Coding/ZaloManager/sync.test.js" = "write"
+
+[permissions.zalo-source.network]
+enabled = false
